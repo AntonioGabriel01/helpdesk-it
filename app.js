@@ -1,0 +1,23 @@
+const express = require("express");
+const { engine } = require("express-handlebars"); 
+const homeRoutes = require("./routes/homeRoutes");
+
+const app = express();
+const PORT = 3000;
+
+// Template engine
+app.engine("handlebars", engine());
+app.set("view engine", "handlebars");
+
+// Middlewares
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+// Static files
+app.use(express.static("public"));
+
+app.use("/", homeRoutes);
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

@@ -1,6 +1,8 @@
 const express = require("express");
 const { engine } = require("express-handlebars"); 
 const homeRoutes = require("./routes/homeRoutes");
+const sequelize = require("./config/database");
+require("./models/User");
 
 const app = express();
 const PORT = 3000;
@@ -18,6 +20,19 @@ app.use(express.static("public"));
 
 app.use("/", homeRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+sequelize.authenticate()
+  .then(() => {
+    console.log("Database connected successfully!");
+
+    return sequelize.sync();
+  })
+  .then(() => {
+    console.log("Models synchronized successfully!");
+
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Application startup error:", error);
+  });

@@ -1,0 +1,45 @@
+<div class="auth-layout">
+    <div class="card auth-card">
+
+        <h1 class="card-title text-center">Criar conta</h1>
+
+        {{#if error}}
+            <div class="alert alert-danger" role="alert">
+                <i data-lucide="alert-circle"></i>
+                <span>{{error}}</span>
+            </div>
+        {{/if}}
+
+        <form action="/register" method="POST">
+
+            <div class="form-group">
+                <label class="form-label" for="name">Nome completo</label>
+                <input class="form-control" type="text"
+                    id="name" name="name" value="{{name}}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">E-mail</label>    
+                <input class="form-control" type="email"
+                    id="email" name="email" value="{{email}}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Senha</label>
+                <input class="form-control" type="password"
+                    id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirmar senha</label>
+                <input class="form-control" type="password"
+                    id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+    </div>
+</div>

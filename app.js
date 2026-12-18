@@ -2,6 +2,7 @@ const express = require("express");
 const { engine } = require("express-handlebars"); 
 const homeRoutes = require("./routes/homeRoutes");
 const sequelize = require("./config/database");
+const authRoutes = require('./routes/authRoutes')
 require("./models/User");
 
 const app = express();
@@ -19,6 +20,10 @@ app.use(express.json());
 app.use(express.static("public"));
 
 app.use("/", homeRoutes);
+
+app.use("/", authRoutes);
+
+
 
 sequelize.authenticate()
   .then(() => {

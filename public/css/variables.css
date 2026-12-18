@@ -1,0 +1,30 @@
+:root {
+    /* Colors */
+    --bg-primary: #0b1120;
+    --bg-secondary: #151e2e;
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    /* Typography */
+    --font-family: Arial, sans-serif;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* Spacing */
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+}

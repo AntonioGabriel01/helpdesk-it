@@ -8,7 +8,35 @@
 </head>
 <body>
 
-    {{{body}}}
+    <header class="header">
+
+        <a href="/" class="brand">
+            <i data-lucide="headset"></i>
+            HelpDesk IT
+        </a>
+
+        <nav class="navbar">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/login" class="nav-link">Entrar</a>
+            <a href="/register" class="btn btn-primary">Cadastrar</a>
+        </nav>
+
+    </header>
+
+    <main class="main-content">
+        {{{body}}}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 HelpDesk IT</p>
+        <p>Desenvolvido por Gabriel</p>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
 
 </body>
 </html>

@@ -65,13 +65,33 @@ module.exports = class AuthController {
 
       const hashedPassword = await bcrypt.hash(password, 12);
 
-      await User.create({
+      const newUser = await User.create({
         name: normalizedName,
         email: normalizedEmail,
         password: hashedPassword,
         role: "requester",
       });
-      res.send("Usuário cadastrado com sucesso!");
+      req.session.regenerate((error) => {
+        if (error) {
+          return res.status(500).render("auth/login", {
+            error:
+              "Conta criada, mas não foi possível iniciar a sessão. Entre novamente.",
+          });
+        }
+
+        req.session.userId = newUser.id;
+
+        req.session.save((error) => {
+          if (error) {
+            return res.status(500).render("auth/login", {
+              error:
+                "Conta criada, mas não foi possível salvar a sessão. Entre novamente.",
+            });
+          }
+
+          res.redirect("/");
+        });
+      });
     } catch (error) {
       console.error("Erro no cadastro:", error.name);
 
@@ -81,4 +101,66 @@ module.exports = class AuthController {
     }
   }
   //END REGISTER//
+
+  //LOGIN//
+  static login(req, res) {
+    res.render("auth/login");
+  }
+  static async loginPost(req, res) {
+    const { email, password } = req.body ?? {};
+
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
+      return res.status(400).render("auth/login", {
+        error: "Preencha todos os campos corretamente.",
+      });
+    }
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const existingUser = await User.findOne({
+      where: {
+        email: normalizedEmail,
+      },
+    });
+
+    if (!existingUser) {
+      return res.status(401).render("auth/login", {
+        error: "E-mail ou senha inválidos.",
+        email,
+      });
+    }
+
+    const passwordMatch = await bcrypt.compare(password, existingUser.password);
+
+    if (!passwordMatch) {
+      return res.status(401).render("auth/login", {
+        error: "E-mail ou senha inválidos.",
+        email,
+      });
+    }
+    req.session.regenerate((error) => {
+      if (error) {
+        return res.status(500).render("auth/login", {
+          error: "Não foi possível iniciar a sessão.",
+        });
+      }
+
+      req.session.userId = existingUser.id;
+
+      req.session.save((error) => {
+        if (error) {
+          return res.status(500).render("auth/login", {
+            error: "Não foi possível salvar a sessão.",
+          });
+        }
+
+        res.redirect("/")
+      });
+    });
+  }
+  //LOGIN END//
 };

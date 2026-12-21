@@ -129,3 +129,8 @@
     border-color: #9f3645;
     color: #fca5a5;
 }
+.auth-footer {
+    margin-top: var(--space-lg);
+    font-size: 14px;
+    color: var(--text-secondary);
+}

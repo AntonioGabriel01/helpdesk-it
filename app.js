@@ -2,6 +2,7 @@ const express = require("express");
 const { engine } = require("express-handlebars"); 
 const homeRoutes = require("./routes/homeRoutes");
 const sequelize = require("./config/database");
+const sessionMiddleware = require("./config/session");
 const authRoutes = require('./routes/authRoutes')
 require("./models/User");
 
@@ -15,6 +16,7 @@ app.set("view engine", "handlebars");
 // Middlewares
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(sessionMiddleware);
 
 // Static files
 app.use(express.static("public"));
@@ -22,8 +24,6 @@ app.use(express.static("public"));
 app.use("/", homeRoutes);
 
 app.use("/", authRoutes);
-
-
 
 sequelize.authenticate()
   .then(() => {
